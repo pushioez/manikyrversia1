@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Beauty Studio MiniApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div id="app-root" class="app-root">
+    <!-- Subscription gate -->
+    <section id="subscription-gate" class="subscription-gate hidden">
+        <div class="subscription-card glass-panel">
+            <h2 class="script-heading">Только для подписчиков</h2>
+            <p class="subscription-text">
+                Чтобы записаться, подпишитесь на наш канал и затем нажмите «Проверить».
+            </p>
+            <div class="subscription-actions">
+                <a id="subscribe-link" class="glass-btn primary-btn" target="_blank">Подписаться</a>
+                <button id="check-subscription-btn" class="glass-btn secondary-btn">Проверить</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- App shell (5 pages + tab bar) -->
+    <div id="app-shell" class="app-shell hidden">
+        <!-- MAIN PAGE -->
+        <section id="page-main" class="page page-active">
+            <div class="page-inner">
+                <div class="hero-card glass-panel">
+                    <div class="hero-logo-wrapper">
+                        <!-- You will place logo here: /static/images/main-logo.png -->
+                        <div class="hero-logo" style="background-image: url('/static/images/main-logo.png');"></div>
+                    </div>
+                    <div class="hero-text">
+                        <h1 class="script-heading">Crystal Beauty</h1>
+                        <p class="hero-subtitle">Нежный маникюр и идеальный сервис</p>
+                    </div>
+                </div>
+
+                <div class="main-buttons-grid">
+                    <button id="main-price-btn" class="glass-btn nav-btn">
+                        Price
+                    </button>
+                    <button id="main-portfolio-btn" class="glass-btn nav-btn">
+                        Portfolio
+                    </button>
+                    <button id="main-myrecord-btn" class="glass-btn nav-btn">
+                        My Record
+                    </button>
+                    <button id="main-signup-btn" class="glass-btn nav-btn primary-btn">
+                        Sign up
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICE PAGE -->
+        <section id="page-prices" class="page">
+            <div class="page-inner">
+                <div class="page-header-widget glass-panel">
+                    <h2 class="script-heading">Price list</h2>
+                </div>
+
+                <div class="cards-grid">
+                    <article class="service-card glass-panel">
+                        <!-- You will put image here: /static/images/price-french.png -->
+                        <div class="service-image" style="background-image: url('/static/images/price-french.png');"></div>
+                        <div class="service-info">
+                            <div class="service-title">French</div>
+                            <div class="service-price">1000₽</div>
+                        </div>
+                    </article>
+                    <article class="service-card glass-panel">
+                        <!-- You will put image here: /static/images/price-square.png -->
+                        <div class="service-image" style="background-image: url('/static/images/price-square.png');"></div>
+                        <div class="service-info">
+                            <div class="service-title">Square</div>
+                            <div class="service-price">800₽</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECORD PAGE (3 steps) -->
+        <section id="page-record" class="page">
+            <div class="page-inner">
+                <!-- Step header with back -->
+                <div class="page-header-row">
+                    <button id="record-back-btn" class="back-btn glass-btn secondary-btn hidden">Back</button>
+                    <div class="page-header-widget glass-panel">
+                        <h2 id="record-title" class="script-heading">Recording</h2>
+                    </div>
+                </div>
+
+                <!-- STEP: DATE -->
+                <div id="record-step-date" class="record-step record-step-active">
+                    <p class="step-subtitle">Выберите дату записи (1 месяц вперёд, только рабочие дни).</p>
+                    <div class="calendar-widget glass-panel">
+                        <div class="calendar-header">
+                            <span id="calendar-month"></span>
+                        </div>
+                        <div id="calendar-grid" class="calendar-grid"></div>
+                        <div class="calendar-legend">
+                            <span class="legend-dot legend-free"></span> свободно
+                            <span class="legend-dot legend-full"></span> всё занято
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP: TIME -->
+                <div id="record-step-time" class="record-step">
+                    <p class="step-subtitle">Выберите удобный интервал времени.</p>
+                    <div class="time-grid">
+                        <button class="glass-btn time-slot-btn" data-interval="11:00-12:00">11:00-12:00</button>
+                        <button class="glass-btn time-slot-btn" data-interval="12:00-13:00">12:00-13:00</button>
+                        <button class="glass-btn time-slot-btn" data-interval="13:00-14:00">13:00-14:00</button>
+                        <button class="glass-btn time-slot-btn" data-interval="14:00-15:00">14:00-15:00</button>
+                    </div>
+                </div>
+
+                <!-- STEP: DATA ENTRY -->
+                <div id="record-step-data" class="record-step">
+                    <p class="step-subtitle">Оставьте контакты, чтобы мы подтвердили запись.</p>
+                    <div class="form-row">
+                        <label for="name-input">Имя</label>
+                        <input id="name-input" type="text" placeholder="Как к вам обращаться?">
+                    </div>
+                    <div class="form-row">
+                        <label for="phone-input">Телефон (+79011111111)</label>
+                        <input id="phone-input" type="tel" placeholder="+79011111111">
+                    </div>
+                    <button id="confirm-booking-btn" class="glass-btn primary-btn wide-btn">
+                        Confirm record
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO PAGE -->
+        <section id="page-portfolio" class="page">
+            <div class="page-inner">
+                <div class="page-header-widget glass-panel">
+                    <h2 class="script-heading">Portfolio</h2>
+                </div>
+                <!-- Background only by spec -->
+            </div>
+        </section>
+
+        <!-- ME PAGE -->
+        <section id="page-me" class="page">
+            <div class="page-inner">
+                <div class="page-header-widget glass-panel">
+                    <h2 class="script-heading">My records</h2>
+                </div>
+                <div id="me-bookings" class="me-bookings glass-panel">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB BAR -->
+        <nav class="tabbar glass-panel">
+            <button class="tab-item tab-active" data-page="prices" id="tab-prices">
+                <span class="tab-icon">₽</span>
+                <span class="tab-label">Prices</span>
+            </button>
+            <button class="tab-item" data-page="record" id="tab-record">
+                <span class="tab-icon">⏱</span>
+                <span class="tab-label">Rec'g</span>
+            </button>
+            <button class="tab-item" data-page="main" id="tab-main">
+                <span class="tab-icon">◎</span>
+                <span class="tab-label">Main</span>
+            </button>
+            <button class="tab-item" data-page="portfolio" id="tab-portfolio">
+                <span class="tab-icon">✧</span>
+                <span class="tab-label">Portfel</span>
+            </button>
+            <button class="tab-item" data-page="me" id="tab-me">
+                <span class="tab-icon">❤</span>
+                <span class="tab-label">Me</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Toast + confirm modal -->
+    <div id="toast" class="toast hidden"></div>
+    <div id="overlay" class="overlay hidden"></div>
+    <div id="confirm-modal" class="confirm-modal hidden">
+        <div class="confirm-content glass-panel">
+            <h3 id="confirm-title">Подтвердить действие?</h3>
+            <p id="confirm-text"></p>
+            <div class="confirm-actions">
+                <button id="confirm-cancel-btn" class="glass-btn secondary-btn">Отмена</button>
+                <button id="confirm-ok-btn" class="glass-btn primary-btn">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
+
